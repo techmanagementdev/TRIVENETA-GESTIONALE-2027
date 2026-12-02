@@ -1,0 +1,64 @@
+# Minimal requirements for core functionality (without heavy AI packages)
+# Use this if you want to get started quickly without AI features
+
+# FastAPI and Server
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-dotenv==1.0.0
+
+# Database
+sqlalchemy==2.0.23
+psycopg2-binary==2.9.9
+asyncpg==0.29.0
+alembic==1.12.1
+
+# Authentication & Security
+pydantic==2.5.0
+pydantic-settings==2.1.0
+cryptography==41.0.7
+pyotp==2.9.0
+
+# File Handling
+aiofiles==23.2.1
+Pillow==10.1.0
+
+# AI/ML - Whisper (Free open-source speech-to-text, optional)
+# Uncomment if you need audio transcription:
+# openai-whisper>=20231117
+# torch>=2.0.0
+# torchaudio>=2.0.0
+
+# Data Processing
+pandas==2.1.3
+numpy==1.26.2
+openpyxl==3.1.2
+xlrd==2.0.1
+
+# Geospatial
+geoalchemy2==0.14.2
+shapely==2.0.2
+
+# Email & Notifications
+aiosmtplib==3.0.1
+email-validator==2.1.0
+
+# OSINT & Web Scraping
+beautifulsoup4==4.12.2
+requests==2.31.0
+httpx==0.25.2
+
+# Monitoring & Logging
+sentry-sdk[fastapi]==1.38.0
+prometheus-client==0.19.0
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+
+# Utilities
+python-dateutil==2.8.2
+pytz==2023.3
+

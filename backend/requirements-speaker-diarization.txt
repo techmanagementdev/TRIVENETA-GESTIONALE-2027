@@ -1,0 +1,9 @@
+# Optional: install into the same venv as the API for multi-speaker diarization.
+# pip install -r requirements-speaker-diarization.txt
+#
+# Hugging Face: create a token, accept the user agreements for:
+#   - pyannote/segmentation-3.0
+#   - pyannote/speaker-diarization-3.1
+# Set PYANNOTE_AUTH_TOKEN or HF_TOKEN in .env
+
+pyannote.audio>=3.1.1

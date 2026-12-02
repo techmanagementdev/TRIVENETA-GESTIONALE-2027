@@ -1,0 +1,90 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: osint_postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-osint_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-secure_password_change}
+      POSTGRES_DB: ${POSTGRES_DB:-osint_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U osint_user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: osint_backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://osint_user:${POSTGRES_PASSWORD:-secure_password_change}@postgres:5432/osint_db
+      SECRET_KEY: ${SECRET_KEY:-change_this_secret_key}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:3001}
+      SPIDERFOOT_ENABLED: ${SPIDERFOOT_ENABLED:-true}
+      SPIDERFOOT_BASE_URL: ${SPIDERFOOT_BASE_URL:-http://spiderfoot:5001}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      spiderfoot:
+        condition: service_started
+    volumes:
+      - ./backend:/app
+      - ./uploads:/app/uploads
+      - ./recordings:/app/recordings
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+  frontend-real-estate:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.real-estate
+    container_name: osint_frontend_real_estate
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+
+  frontend-political:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.political
+    container_name: osint_frontend_political
+    ports:
+      - "3001:3001"
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+
+  spiderfoot:
+    image: joshuapfritz/spiderfoot:v4.0
+    container_name: osint_spiderfoot
+    ports:
+      - "5001:5001"
+    volumes:
+      - spiderfoot_data:/data
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  spiderfoot_data:

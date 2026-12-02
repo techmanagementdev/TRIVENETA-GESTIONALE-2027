@@ -1,0 +1,19 @@
+{
+  "name": "osint-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:real-estate": "cd real-estate && npm run dev",
+    "dev:political": "cd political && npm run dev",
+    "build:real-estate": "cd real-estate && npm run build",
+    "build:political": "cd political && npm run build",
+    "install:all": "npm install && cd real-estate && npm install && cd ../political && npm install"
+  },
+  "workspaces": [
+    "real-estate",
+    "political"
+  ],
+  "dependencies": {
+    "lucide-react": "^0.562.0"
+  }
+}

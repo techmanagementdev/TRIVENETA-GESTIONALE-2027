@@ -1,0 +1,60 @@
+# FastAPI and Server
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+bcrypt==3.2.0
+python-dotenv==1.0.0
+
+# Database
+sqlalchemy==2.0.23
+greenlet>=2.0.0  # Required for SQLAlchemy async
+asyncpg==0.29.0
+alembic==1.12.1
+
+# Authentication & Security
+pydantic==1.10.14
+cryptography==41.0.7
+pyotp==2.9.0
+webauthn>=2.1.1  # WebAuthn/Passkeys for biometric authentication
+
+# File Handling
+aiofiles==23.2.1
+Pillow==12.1.1
+boto3>=1.28.0
+b2sdk>=1.20.0
+
+# AI/ML - Whisper (Free open-source speech-to-text)
+# This is the official OpenAI Whisper, completely free to use, no API costs
+openai-whisper>=20231117
+# PyTorch for Whisper (required dependency)
+torch>=2.0.0
+
+# OSINT & Web Scraping
+beautifulsoup4==4.12.2
+requests==2.31.0
+httpx==0.25.2
+tavily-python>=0.5.0
+
+# Document generation
+python-docx>=1.1.2
+
+# Data Processing
+pandas==2.2.3
+numpy==1.26.4
+openpyxl==3.1.2
+xlrd==2.0.1
+
+# Geospatial (optional - only needed if using PostGIS)
+# geoalchemy2==0.14.2  # Uncomment if using PostGIS
+# shapely==2.0.2  # Uncomment if using PostGIS
+
+# Email & Notifications
+aiosmtplib==3.0.1
+email-validator==2.1.0
+
+# Google Calendar (two-way sync)
+google-auth>=2.23.0
+google-auth-oauthlib>=1.1.0
+google-api-python-client>=2.100.0
